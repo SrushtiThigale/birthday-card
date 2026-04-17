@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Pradeep Mama 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+}
+
+/* Card */
+.card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+/* Image */
+.profile {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 15%;
+    border: 5px solid #ff4e50;
+    margin-bottom: 15px;
+}
+
+/* Text */
+h1 {
+    color: #ff4e50;
+    font-size: 24px;
+}
+
+h2 {
+    color: #333;
+}
+
+p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff4e50, #ff758c);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Footer */
+.footer {
+    margin-top: 20px;
+    color: #777;
+}
+
+.names {
+    color: #ff4e50;
+    font-weight: bold;
+}
+
+/* 🎊 Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    opacity: 0.9;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* 🎉 Burst Confetti */
+.burst {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    opacity: 1;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+
+<script>
+function surprise() {
+    alert("🎉 Happy 44th Birthday Pradeep Mama! 🎂\nLots of love ❤️");
+}
+
+/* Continuous falling confetti */
+function createConfetti() {
+    const colors = ["#ff4e50","#fc913a","#f9d423","#eae374","#e1f5c4"];
+
+    let confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    document.body.appendChild(confetti);
+
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    setTimeout(() => confetti.remove(), 5000);
+}
+
+/* 🎉 POP burst at start */
+function burstConfetti() {
+    const colors = ["#ff4e50","#fc913a","#f9d423","#eae374","#e1f5c4"];
+
+    for(let i = 0; i < 80; i++) {
+        let piece = document.createElement("div");
+        piece.classList.add("burst");
+        document.body.appendChild(piece);
+
+        piece.style.left = "50%";
+        piece.style.top = "50%";
+        piece.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+
+        let x = (Math.random() - 0.5) * 600 + "px";
+        let y = (Math.random() - 0.5) * 600 + "px";
+
+        piece.style.setProperty("--x", x);
+        piece.style.setProperty("--y", y);
+
+        setTimeout(() => piece.remove(), 1000);
+    }
+}
+
+/* Start everything */
+window.onload = function() {
+    burstConfetti(); // 🎉 instant pop
+    setInterval(createConfetti, 150); // 🎊 continuous fall
+};
+</script>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <img src="./mama.jpg" class="profile" alt="Pradeep Mama">
+
+    <h1>🎂 Happy 44th Birthday 🎉</h1>
+    <h2>Pradeep Mama ❤️</h2>
+
+    <p>
+        Wishing you a day filled with joy, laughter, and love.
+        You have always been a guiding light and a wonderful person in our lives.
+    </p>
+
+    <p>
+        May this year bring you happiness, success, and good health.
+        Thank you for everything you do!
+    </p>
+
+    <button onclick="surprise()">Open Surprise 🎁</button>
+
+    <div class="footer">
+        With lots of love,<br>
+        <span class="names">Sheetal, Kartik, Sahil & Srushti ❤️</span>
+    </div>
+
+</div>
+
+</body>
+</html>
